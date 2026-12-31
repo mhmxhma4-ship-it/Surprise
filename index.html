@@ -73,7 +73,7 @@ footer{margin-top:28px;color:#b997a4;font:8px 'DM Sans',sans-serif;letter-spacin
 .love-overline{font:9px 'DM Sans',sans-serif;letter-spacing:.45em;color:#f0b5ca;text-transform:uppercase;margin-bottom:22px}
 .love-title{font:clamp(58px,15vw,100px)/.95 'Great Vibes',cursive;color:#ffd9e7;text-shadow:0 0 10px #ff8db8,0 0 35px #ed4e91,0 0 75px #c2185b88;animation:pulse 3s infinite}
 .love-title span{display:block;color:#f5bfd2;margin-top:12px;font-size:.86em}
-.love-divider{font-size:25px;color:#ffd0df;letter-spacing:.4em;margin:28px 0;text-shadow:0 0 18px #ed4e91}
+
 .love-sub{font-size:clamp(18px,4.7vw,23px);color:#ffe8ef;letter-spacing:.08em;text-shadow:0 0 18px #ed4e91}
 .love-hearts{font-size:clamp(24px,6vw,36px);letter-spacing:.1em;line-height:2;margin-top:20px;filter:drop-shadow(0 0 12px #ed4e91)}
 .snowflake,.floating-love{position:absolute;pointer-events:none;left:var(--x);animation:floatUp var(--dur) linear infinite;color:#ffe1ed;text-shadow:0 0 10px currentColor}
@@ -103,17 +103,17 @@ footer{margin-top:28px;color:#b997a4;font:8px 'DM Sans',sans-serif;letter-spacin
 /* BLACK NEON LOVE FINALE */
 #loveScene{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;padding:24px;background:#020204;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s ease}
 #loveScene.show{opacity:1;visibility:visible}
-#loveScene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#250b1a 0%,#0b050b 42%,#020204 78%);pointer-events:none}
-#loveScene:after{content:"";position:absolute;inset:0;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 73px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
-.love-center{position:relative;z-index:3;text-align:center;width:min(100%,560px);animation:finaleIn 1.8s cubic-bezier(.16,1,.3,1) both}
+#loveScene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#250b1a 0%,#0b050b 46%,#020204 82%);pointer-events:none}
+
+.love-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.love-rain span{position:absolute;top:-12vh;left:var(--x);color:#ff8db8;font-size:var(--size);opacity:0;text-shadow:0 0 10px #ff4d9d;animation:heartRain var(--duration) linear var(--delay) infinite}.love-center{position:relative;z-index:2;text-align:center;width:min(100%,560px);animation:finaleIn 1.8s cubic-bezier(.16,1,.3,1) both}
 .love-overline{font:9px 'DM Sans',sans-serif;letter-spacing:.48em;color:#e8a4c2;text-transform:uppercase;margin-bottom:26px;text-shadow:0 0 15px #f45ba8}
 .love-title{font:clamp(62px,15vw,104px)/.94 'Great Vibes',cursive;color:#fff0f7;text-shadow:0 0 8px #fff,0 0 22px #ff5ba8,0 0 52px #ed1684,0 0 90px #b20b65;animation:neonPulse 3s ease-in-out infinite}
 .love-title span{display:block;color:#ff9acb;font-size:.92em;margin-top:12px}
-.love-divider{font-size:23px;color:#ffacd2;letter-spacing:.45em;margin:28px 0;text-shadow:0 0 20px #ff4d9d}
+
 .love-sub{font:clamp(16px,4.4vw,21px) 'Cormorant Garamond',serif;color:#f8dce9;letter-spacing:.12em;text-shadow:0 0 15px #f45ba8}
 .love-hearts{font-size:clamp(23px,6vw,34px);letter-spacing:.13em;margin-top:24px;filter:drop-shadow(0 0 12px #ff4d9d)}
 @keyframes finaleIn{from{opacity:0;transform:translateY(25px) scale(.8);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
-@keyframes neonPulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.35);transform:scale(1.035)}}
+@keyframes neonPulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.35);transform:scale(1.035)}}@keyframes heartRain{0%{transform:translateY(-5vh) rotate(0deg);opacity:0}10%{opacity:.72}90%{opacity:.55}100%{transform:translateY(120vh) rotate(300deg);opacity:0}}
 12%{opacity:.9}85%{opacity:.75}100%{opacity:0;transform:translate3d(var(--drift),115vh,0) rotate(7deg) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.love-title{animation:none}}
 
@@ -122,7 +122,7 @@ footer{margin-top:28px;color:#b997a4;font:8px 'DM Sans',sans-serif;letter-spacin
 <body>
 <div id="intro"><div class="intro-inner"><div class="intro-kicker">A little moment made just for you</div><div class="intro-title">For you, Aurora</div><div class="intro-sub">Something beautiful is waiting...</div><div class="intro-ornament">✧　♡　✧</div><div class="intro-line"></div><button class="intro-skip" id="skipIntro" type="button">ENTER THE SURPRISE</button></div></div>
 <canvas id="fireworks"></canvas>
-<div id="loveScene" aria-label="I love you Aurora"><div class="love-center"><div class="love-title">I LOVE YOU<span>AURORA</span></div><div class="love-divider">✧ ♡ ✧</div><div class="love-hearts">♡　♥　♡　♥　♡</div></div></div>
+<div id="loveScene" aria-label="I love you Aurora"><div class="love-rain" aria-hidden="true"><span style="--x:4%;--size:15px;--duration:7s;--delay:-2s">♡</span><span style="--x:12%;--size:11px;--duration:9s;--delay:-6s">♥</span><span style="--x:19%;--size:17px;--duration:8s;--delay:-4s">♡</span><span style="--x:27%;--size:12px;--duration:10s;--delay:-8s">♥</span><span style="--x:34%;--size:14px;--duration:7.5s;--delay:-1s">♡</span><span style="--x:42%;--size:10px;--duration:9.5s;--delay:-5s">♥</span><span style="--x:49%;--size:16px;--duration:8.5s;--delay:-3s">♡</span><span style="--x:57%;--size:12px;--duration:10s;--delay:-7s">♥</span><span style="--x:64%;--size:15px;--duration:7s;--delay:-4s">♡</span><span style="--x:72%;--size:11px;--duration:9s;--delay:-2s">♥</span><span style="--x:79%;--size:17px;--duration:8s;--delay:-6s">♡</span><span style="--x:87%;--size:12px;--duration:10s;--delay:-3s">♥</span><span style="--x:95%;--size:14px;--duration:7.5s;--delay:-5s">♡</span></div><div class="love-center"><div class="love-title">I LOVE YOU<span>AURORA</span></div><div class="love-hearts">♡　♥　♡　♥　♡</div></div></div>
 <main><section class="card">
 <span class="corner tl">✧</span><span class="corner tr">✧</span><span class="corner bl">✧</span><span class="corner br">✧</span>
 <div class="kicker">A midnight surprise • made with love</div><div class="crown">♡</div><h1>Aurora</h1><p class="subtitle">If I could wrap one feeling into a gift, it would be how special you are to me.</p>
