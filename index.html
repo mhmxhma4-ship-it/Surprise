@@ -115,11 +115,46 @@ button:focus-visible{outline:2px solid white;outline-offset:5px}
 @keyframes petalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.75}85%{opacity:.65}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(600deg)}}
 @media(prefers-reduced-motion:reduce){#intro{transition:none}.magic-particle,.petal{display:none}}
 
+
+/* TURQUOISE LOVE FINALE + MIDNIGHT SNOW */
+#loveScene{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,#123b43 0%,#071a22 40%,#03080f 100%);opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
+#loveScene.show{opacity:1;visibility:visible}
+#loveScene:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#26e6df12,transparent,#6ffaf012,transparent);filter:blur(35px);animation:loveAura 18s linear infinite}
+.love-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-20px;color:#e8ffff;text-shadow:0 0 9px #b9ffff;opacity:0;animation:snowDrop var(--fall) linear infinite;left:var(--left);font-size:var(--size);animation-delay:var(--delay)}
+.love-center{position:relative;z-index:2;text-align:center;width:min(100%,520px);animation:loveEntrance 1.8s cubic-bezier(.16,1,.3,1) both}
+.love-overline{font:10px 'DM Sans',sans-serif;letter-spacing:.48em;color:#a6faff;text-transform:uppercase;margin-bottom:22px;animation:turqFade 1.2s .3s both}
+.love-title{font:clamp(54px,13vw,94px)/1.02 'Great Vibes',cursive;color:#55f4ed;text-shadow:0 0 8px #55f4ed,0 0 24px #18dcd5,0 0 55px #00b9c877;animation:lovePulse 3s ease-in-out infinite}
+.love-title span{display:block;font-size:.82em;margin-top:8px;animation:auroraName 2s .8s both}
+.love-divider{font-size:24px;color:#a9ffff;letter-spacing:.4em;margin:28px 0;text-shadow:0 0 18px #25e6df;animation:turqFade 1.3s 1s both}
+.love-sub{font:clamp(17px,4.7vw,22px) 'Cormorant Garamond',serif;color:#d9ffff;letter-spacing:.12em;text-shadow:0 0 18px #40e9e3;animation:turqFade 1.4s 1.4s both}
+.love-hearts{font-size:clamp(23px,6vw,35px);letter-spacing:.12em;line-height:2.1;margin-top:20px;filter:drop-shadow(0 0 10px #27e5de);animation:heartWave 2.8s ease-in-out infinite}
+.floating-love{position:absolute;bottom:-50px;left:var(--x);font-size:var(--size);animation:heartFloat var(--duration) ease-in infinite;animation-delay:var(--delay);filter:drop-shadow(0 0 12px #2cebe4)}
+@keyframes loveAura{to{transform:rotate(360deg)}}
+@keyframes snowDrop{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.9}88%{opacity:.7}100%{transform:translate3d(var(--sway),110vh,0) rotate(300deg);opacity:0}}
+@keyframes loveEntrance{from{opacity:0;transform:scale(.7) translateY(45px);filter:blur(12px)}to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes turqFade{from{opacity:0;transform:translateY(20px);letter-spacing:.7em}to{opacity:1;transform:translateY(0);letter-spacing:inherit}}
+@keyframes lovePulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.35);transform:scale(1.035)}}
+@keyframes auroraName{from{opacity:0;transform:translateY(28px) scale(.8);filter:blur(10px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes heartWave{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.08)}}
+@keyframes heartFloat{0%{transform:translateY(0) rotate(-12deg) scale(.7);opacity:0}15%{opacity:.9}100%{transform:translateY(-115vh) rotate(25deg) scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.snowflake,.floating-love{animation-duration:20s!important}}
+
 </style>
 </head>
 <body>
 <div id="intro" aria-label="Nje surprize per Auroren"><div class="intro-inner"><div class="intro-kicker">Nje nate, nje deshire, nje surprize</div><div class="intro-title">Per ty, Aurora</div><div class="intro-sub">Disa momente te bukura po vijne...</div><div class="intro-ornament">✧　♥　✧</div><div class="intro-line"></div><button class="intro-skip" id="skipIntro" type="button">VAZHDO</button></div></div>
 <canvas id="fireworks"></canvas>
+<div id="loveScene" aria-label="I love you Aurora">
+ <div class="love-snow" id="loveSnow"></div>
+ <div class="love-center">
+  <div class="love-overline">Nje deshire nga zemra ime</div>
+  <div class="love-title">I LOVE YOU<span>AURORA</span></div>
+  <div class="love-divider">✧ ♡ ✧</div>
+  <div class="love-sub">You make my world more beautiful</div>
+  <div class="love-hearts">❤️ 💗 💖 💘 💝 🩷 💞 💓 💕</div>
+ </div>
+</div>
 <div class="sparkle">✧</div><div class="sparkle">✦</div><div class="sparkle">✧</div><div class="sparkle">✦</div>
 <main><section class="card">
 <div class="eyebrow">Nje moment i vecante</div>
@@ -159,8 +194,13 @@ button:focus-visible{outline:2px solid white;outline-offset:5px}
  const symbols=['✧','✦','·','♡','✺'];
  function ambient(){if(document.hidden)return;const p=document.createElement('span');p.className=Math.random()<.24?'petal':'magic-particle';p.textContent=p.className==='petal'?'❀':symbols[Math.floor(Math.random()*symbols.length)];p.style.left=(Math.random()*100)+'vw';p.style.setProperty('--dur',(8+Math.random()*9)+'s');p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.fontSize=(10+Math.random()*17)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),18000)}
  setInterval(ambient,420);for(let i=0;i<18;i++)setTimeout(ambient,i*160);
- function reveal(){if(revealed)return;revealed=true;$('envelope').classList.add('open');$('tapHint').textContent='';$('openBtn').textContent='Letra jote u hap ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';setTimeout(()=>{$('message').classList.add('show');$('message').scrollIntoView({behavior:'smooth',block:'nearest'});burstMany();},650)}
+ function reveal(){if(revealed)return;revealed=true;$('envelope').classList.add('open');$('tapHint').textContent='';$('openBtn').textContent='Letra jote u hap ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';setTimeout(()=>{$('message').classList.add('show');$('message').scrollIntoView({behavior:'smooth',block:'nearest'});burstMany();setTimeout(showLoveScene,3600)},650)}
  $('openBtn').addEventListener('click',reveal);$('envelope').addEventListener('click',reveal);$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+ function showLoveScene(){
+  const scene=$('loveScene');if(!scene||scene.classList.contains('show'))return;scene.classList.add('show');
+  const snow=$('loveSnow');for(let i=0;i<95;i++){const f=document.createElement('span');f.className='snowflake';f.textContent=Math.random()>.5?'❄':'•';f.style.setProperty('--left',Math.random()*100+'%');f.style.setProperty('--fall',(7+Math.random()*12)+'s');f.style.setProperty('--delay',(-Math.random()*18)+'s');f.style.setProperty('--size',(5+Math.random()*12)+'px');f.style.setProperty('--sway',((Math.random()-.5)*100)+'px');snow.appendChild(f)}
+  const emojis=['❤️','💗','💖','💘','💝','🩷','💞','💕','💓','💟','🥰'];for(let i=0;i<22;i++){const hrt=document.createElement('span');hrt.className='floating-love';hrt.textContent=emojis[i%emojis.length];hrt.style.setProperty('--x',Math.random()*100+'%');hrt.style.setProperty('--size',(18+Math.random()*28)+'px');hrt.style.setProperty('--duration',(7+Math.random()*9)+'s');hrt.style.setProperty('--delay',(-Math.random()*12)+'s');scene.appendChild(hrt)}
+ }
  function tick(){
   const diff=Math.max(0,target-Date.now());
   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
