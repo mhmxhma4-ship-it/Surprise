@@ -5,43 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16070d">
 <meta name="description" content="Nje surprize e vogel per Auroren. Gezuar Vitin e Ri!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <title>Per Auroren ❤️</title>
 <style>
 :root{color-scheme:dark;--gold:#f3d18a;--cream:#fff2df;--rose:#e8a4ad}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;background:#16070d;color:var(--cream)}
-body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#55202e 0%,#28101b 42%,#10060c 100%)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#ffe8bd 1px,transparent 1px);background-size:39px 39px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:38px 20px calc(38px + env(safe-area-inset-bottom))}
-.card{width:min(100%,560px);text-align:center;padding:clamp(28px,7vw,54px) clamp(20px,6vw,48px);border:1px solid #d6ad6c66;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0008,inset 0 1px #fff2;backdrop-filter:blur(8px)}
-.eyebrow{font:11px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
-.heart{font-size:28px;color:var(--rose);margin:18px 0 8px;filter:drop-shadow(0 0 15px #f08a9a88)}
-h1{font-size:clamp(42px,12vw,70px);font-weight:400;line-height:1;margin:8px 0 14px;color:var(--cream);text-shadow:0 3px 30px #f3c98a33}
-.subtitle{font-size:17px;line-height:1.7;color:#e8cfc8;margin:0 auto 30px;max-width:390px}
-.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px 0;color:var(--gold)}
+html,body{margin:0;min-height:100%;font-family:'Cormorant Garamond',Georgia,serif;background:#16070d;color:var(--cream)}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 18%,#642638 0%,#321421 43%,#10060c 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#ffe8bd 1px,transparent 1px);background-size:39px 39px;mask-image:linear-gradient(to bottom,black,transparent 90%);animation:starDrift 24s linear infinite}
+#fireworks{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:35px 18px calc(35px + env(safe-area-inset-bottom))}
+.card{position:relative;overflow:hidden;width:min(100%,570px);text-align:center;padding:clamp(30px,8vw,58px) clamp(20px,6vw,50px);border:1px solid #e6c17a77;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:0 25px 100px #0009,inset 0 1px #fff3;backdrop-filter:blur(12px);animation:cardIn 1.15s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid #e6c17a26;border-radius:23px;pointer-events:none}
+.eyebrow{font:10px/1.5 'DM Sans',sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);animation:fadeUp 1s .25s both}
+.heart{font-size:27px;color:var(--rose);margin:18px 0 4px;filter:drop-shadow(0 0 15px #f08a9a99);animation:heartbeat 2.2s ease-in-out infinite}
+h1{font-family:'Great Vibes',cursive;font-size:clamp(68px,17vw,100px);font-weight:400;line-height:1.05;margin:0 0 12px;color:var(--cream);text-shadow:0 3px 35px #f3c98a55;animation:fadeUp 1s .4s both}
+.subtitle{font-size:clamp(19px,5vw,23px);line-height:1.45;color:#e8cfc8;margin:0 auto 25px;max-width:390px;animation:fadeUp 1s .55s both}
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:25px 0;color:var(--gold);font-size:18px;animation:fadeUp 1s .65s both}
 .divider:before,.divider:after{content:"";height:1px;width:62px;background:linear-gradient(90deg,transparent,#c69a5a)}
 .divider:after{transform:rotate(180deg)}
-.count-label{font:11px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9b7a9;margin-bottom:16px}
-.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 auto 28px}
-.unit{padding:15px 4px 12px;border:1px solid #d6ad6c55;border-radius:14px;background:#12070c66}
-.num{display:block;font:clamp(27px,8vw,40px)/1.1 Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
-.unit small{display:block;margin-top:8px;font:9px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b7a9}
-button{border:1px solid #f3d18a;background:linear-gradient(135deg,#f3d18a,#c28a4c);color:#28101b;padding:15px 27px;border-radius:999px;font:600 13px system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 28px #d5a45a33;transition:transform .2s,filter .2s}
-button:active{transform:scale(.97)}
-.note{font:12px system-ui,sans-serif;color:#c7a9a4;margin-top:20px}
-.message{display:none;margin-top:28px;padding-top:25px;border-top:1px solid #d6ad6c55;animation:rise .9s ease both}
-.message.show{display:block}
-.message h2{font-size:29px;font-weight:400;color:var(--gold);margin:0 0 16px}
-.message p{font-size:18px;line-height:1.9;color:#fff0e4;margin:0}
-.signature{color:var(--rose);font-size:22px;margin-top:20px}
-footer{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#a98b88;margin-top:32px}
-#fireworks{position:fixed;inset:0;z-index:0;pointer-events:none}
-@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:360px){.timer{gap:5px}.unit{padding:12px 2px}.unit small{font-size:8px}}
+.count-label{font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e1c4b8;margin-bottom:15px;animation:fadeUp 1s .7s both}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 auto 27px;animation:fadeUp 1s .8s both}
+.unit{padding:15px 4px 12px;border:1px solid #d6ad6c66;border-radius:15px;background:linear-gradient(145deg,#12070c99,#ffffff08);box-shadow:inset 0 1px #fff1;animation:softGlow 3s ease-in-out infinite}
+.unit:nth-child(2){animation-delay:.4s}.unit:nth-child(3){animation-delay:.8s}.unit:nth-child(4){animation-delay:1.2s}
+.num{display:block;font:500 clamp(31px,8vw,43px)/1 'Cormorant Garamond',serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit small{display:block;margin-top:8px;font:9px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b7a9}
+button{position:relative;overflow:hidden;border:1px solid #ffe1a3;background:linear-gradient(120deg,#f3d18a,#dba45e,#f8dda0);background-size:200% 100%;color:#28101b;padding:16px 29px;border-radius:999px;font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 32px #d5a45a44;transition:transform .25s,box-shadow .25s;animation:fadeUp 1s .95s both,buttonShine 5s 2s infinite}
+button:after{content:"";position:absolute;top:-50%;left:-70%;width:45%;height:200%;transform:rotate(25deg);background:#fff8;filter:blur(8px);animation:buttonSweep 4s 2s infinite}
+button:active{transform:scale(.96)}
+.note{font:11px 'DM Sans',sans-serif;color:#d0ada8;margin-top:18px;animation:fadeUp 1s 1s both}
+.message{display:none;margin-top:29px;padding-top:25px;border-top:1px solid #d6ad6c66}
+.message.show{display:block;animation:letterReveal 1.2s cubic-bezier(.2,.8,.2,1) both}
+.message h2{font-family:'Great Vibes',cursive;font-size:clamp(37px,9vw,49px);font-weight:400;color:var(--gold);margin:0 0 14px}
+.message p{font-size:clamp(20px,5.2vw,24px);line-height:1.55;color:#fff0e4;margin:0}
+.signature{font-family:'Great Vibes',cursive;color:var(--rose);font-size:34px;margin-top:19px}
+footer{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#b99791;margin-top:30px}
+.sparkle{position:fixed;z-index:0;color:#f6d99e;pointer-events:none;opacity:0;animation:floatSparkle 7s linear infinite}
+.sparkle:nth-of-type(1){left:8%;top:75%;animation-delay:0s}.sparkle:nth-of-type(2){left:88%;top:70%;animation-delay:2s}.sparkle:nth-of-type(3){left:16%;top:25%;animation-delay:4s}.sparkle:nth-of-type(4){left:80%;top:18%;animation-delay:1s}
+@keyframes cardIn{from{opacity:0;transform:translateY(35px) scale(.96);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.18)}16%{transform:scale(1)}24%{transform:scale(1.12)}32%{transform:scale(1)}}
+@keyframes softGlow{0%,100%{box-shadow:inset 0 1px #fff1,0 0 0 #f3d18a00}50%{box-shadow:inset 0 1px #fff2,0 0 18px #f3d18a18}}
+@keyframes buttonSweep{0%,65%{left:-70%}85%,100%{left:140%}}
+@keyframes buttonShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes letterReveal{from{opacity:0;transform:translateY(28px) scale(.98);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes floatSparkle{0%{opacity:0;transform:translateY(25px) scale(.5) rotate(0)}20%{opacity:.8}80%{opacity:.7}100%{opacity:0;transform:translateY(-100px) scale(1.2) rotate(100deg)}}
+@keyframes starDrift{to{background-position:39px 78px}}
+@media(max-width:360px){.timer{gap:5px}.unit{padding:12px 2px}.unit small{font-size:8px}.card{padding-left:17px;padding-right:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <canvas id="fireworks"></canvas>
+<div class="sparkle">✧</div><div class="sparkle">✦</div><div class="sparkle">✧</div><div class="sparkle">✦</div>
 <main><section class="card">
 <div class="eyebrow">Nje moment i vecante</div>
 <div class="heart">♥</div>
@@ -56,11 +74,11 @@ footer{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#a98b88;margin-
 <div class="unit"><span class="num" id="seconds">00</span><small>Sekonda</small></div>
 </div>
 <button id="openBtn" type="button">Hape surprizen ❤️</button>
-<div class="note" id="hint">Gezuar Vitin e Ri, Aurora!</div>
+<div class="note" id="hint">Kam dicka te vogel per ty...</div>
 <div class="message" id="message">
-<h2>Gezuar 2027, Aurora ime! ✨</h2>
-<p>Uroj qe ky vit i ri te te sjelle shendet, lumturi dhe plot arsye per te buzeqeshur. Faleminderit qe je pjese e jetes sime. Dua qe cdo dite e ketij viti te jete e mbushur me dashuri, momente te bukura dhe endrra qe behen realitet. Ti meriton me te bukuren e kesaj bote.</p>
-<div class="signature">Me gjithe dashurine time ♥</div>
+<h2>Gezuar Vitin e Ri, Aurora! ❤️</h2>
+<p>Uroj qe 2027 te te sjelle sa me shume lumturi, shendet dhe suksese. Dua qe ky vit te jete plot momente te bukura per ty dhe shume arsye per te buzeqeshur. Jam i lumtur qe te kam ne jeten time dhe shpresoj te krijojme sa me shume kujtime te bukura bashke.<br><br>Te uroj nje vit fantastik, sepse e meriton! ❤️🥂</p>
+<div class="signature">Per ty, me nje buzeqeshje ♥</div>
 </div>
 <footer>ME DASHURI, PER TY</footer>
 </section></main>
@@ -69,7 +87,7 @@ footer{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#a98b88;margin-
  const target = Date.UTC(2026,11,31,23,0,0); // 00:00, 1 Janar 2027 ne Europe/Tirane
  const $ = id => document.getElementById(id);
  let revealed = false;
- function reveal(){if(revealed)return;revealed=true;$('message').classList.add('show');$('openBtn').textContent='Surpriza jote ❤️';$('hint').textContent='Nje vit i ri, me shume arsye per te buzeqeshur.';burstMany();}
+ function reveal(){if(revealed)return;revealed=true;$('message').classList.add('show');$('openBtn').textContent='Surpriza jote ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';burstMany();}
  $('openBtn').addEventListener('click',reveal);
  function tick(){
   const diff=Math.max(0,target-Date.now());
@@ -81,9 +99,9 @@ footer{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#a98b88;margin-
  const c=$('fireworks'),ctx=c.getContext('2d');let w=0,h=0,parts=[];
  function resize(){const r=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(r,0,0,r,0,0)}
  addEventListener('resize',resize);resize();
- function burst(x,y){for(let i=0;i<65;i++){const a=Math.PI*2*i/65+Math.random()*.08,v=1.2+Math.random()*4.1;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*35,max:90,size:1+Math.random()*2,color:['#f3d18a','#f7a9b8','#fff0d4','#dca35f'][i%4]})}}
- function burstMany(){burst(w*.2,h*.28);setTimeout(()=>burst(w*.8,h*.25),250);setTimeout(()=>burst(w*.5,h*.16),550)}
- let last=0;function frame(t){ctx.clearRect(0,0,w,h);if(revealed&&t-last>1450){burst(60+Math.random()*(w-120),70+Math.random()*h*.4);last=t}
+ function burst(x,y){for(let i=0;i<75;i++){const a=Math.PI*2*i/75+Math.random()*.08,v=1.2+Math.random()*4.1;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:65+Math.random()*35,max:100,size:1+Math.random()*2,color:['#f3d18a','#f7a9b8','#fff0d4','#dca35f'][i%4]})}}
+ function burstMany(){burst(w*.2,h*.28);setTimeout(()=>burst(w*.8,h*.25),220);setTimeout(()=>burst(w*.5,h*.16),500);setTimeout(()=>burst(w*.35,h*.42),780)}
+ let last=0;function frame(t){ctx.clearRect(0,0,w,h);if(revealed&&t-last>1250){burst(60+Math.random()*(w-120),70+Math.random()*h*.4);last=t}
   parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
 })();
