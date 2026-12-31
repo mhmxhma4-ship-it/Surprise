@@ -41,6 +41,26 @@ button:active{transform:scale(.96)}
 .message h2{font-family:'Great Vibes',cursive;font-size:clamp(37px,9vw,49px);font-weight:400;color:var(--gold);margin:0 0 14px}
 .message p{font-size:clamp(20px,5.2vw,24px);line-height:1.55;color:#fff0e4;margin:0}
 .signature{font-family:'Great Vibes',cursive;color:var(--rose);font-size:34px;margin-top:19px}
+
+.envelope-area{position:relative;width:min(100%,270px);height:188px;margin:20px auto 4px;perspective:900px;cursor:pointer;outline:none}
+.envelope-area:focus-visible{filter:drop-shadow(0 0 12px #f3d18a88)}
+.envelope{position:absolute;inset:30px 12px 12px;border-radius:7px 7px 13px 13px;background:linear-gradient(145deg,#f4d8aa,#c58b58);box-shadow:0 15px 35px #0006;transition:transform .7s ease}
+.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#eac99b,#b77b4e);border-radius:7px 7px 13px 13px}
+.letter{position:absolute;left:8%;width:84%;height:130px;bottom:8px;border-radius:5px;background:linear-gradient(160deg,#fff8e9,#f2dfc4);color:#583044;padding:14px 8px;box-shadow:0 2px 9px #0002;transition:transform 1s cubic-bezier(.2,.8,.2,1),height 1s;z-index:2}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #c89e6d66;border-radius:3px}
+.letter-script{font-family:'Great Vibes',cursive;font-size:32px;color:#794354;position:relative;top:17px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#e4bd8c,#b87b4c);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:7px 7px 13px 13px;z-index:3}
+.env-flap{position:absolute;inset:0;background:linear-gradient(155deg,#f6dfb8,#c9915d);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:4;filter:drop-shadow(0 3px 2px #75452b55)}
+.seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6d89c,#a75c56);border:1px solid #ffe4ad;box-shadow:0 3px 9px #693b3b77;color:#fff0d4;font-size:19px;transition:opacity .3s,transform .4s}
+.envelope-area.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope-area.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.envelope-area.open .letter{transform:translateY(-102px);height:158px;z-index:2}
+.envelope-area.open .envelope{transform:translateY(12px)}
+.tap-hint{font:10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e4c5b5;margin:8px 0 17px}
+.envelope-area.open+.tap-hint{opacity:0}
+.message{position:relative}
+@media(max-width:360px){.envelope-area{transform:scale(.92);margin-top:8px;margin-bottom:0}}
+
 footer{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#b99791;margin-top:30px}
 .sparkle{position:fixed;z-index:0;color:#f6d99e;pointer-events:none;opacity:0;animation:floatSparkle 7s linear infinite}
 .sparkle:nth-of-type(1){left:8%;top:75%;animation-delay:0s}.sparkle:nth-of-type(2){left:88%;top:70%;animation-delay:2s}.sparkle:nth-of-type(3){left:16%;top:25%;animation-delay:4s}.sparkle:nth-of-type(4){left:80%;top:18%;animation-delay:1s}
@@ -64,7 +84,7 @@ footer{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#b99791;margin-to
 <div class="eyebrow">Nje moment i vecante</div>
 <div class="heart">♥</div>
 <h1>Aurora</h1>
-<p class="subtitle">Disa fjale jane me te bukura kur vijne ne momentin e duhur...</p>
+<p class="subtitle">Nje surprize e vogel, e pergatitur vetem per ty...</p>
 <div class="divider">✦</div>
 <div class="count-label" id="countLabel">Deri ne Vitin e Ri</div>
 <div class="timer" aria-label="Numerimi mbrapsht">
@@ -73,7 +93,10 @@ footer{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#b99791;margin-to
 <div class="unit"><span class="num" id="minutes">00</span><small>Minuta</small></div>
 <div class="unit"><span class="num" id="seconds">00</span><small>Sekonda</small></div>
 </div>
-<button id="openBtn" type="button">Hape surprizen ❤️</button>
+<div class="envelope-area" id="envelope" role="button" tabindex="0" aria-label="Hap zarfin e letres">
+<div class="envelope"><div class="env-back"></div><div class="letter"><div class="letter-script">Per ty, Aurora...</div></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div></div></div>
+<div class="tap-hint" id="tapHint">Prek zarfin per ta hapur</div>
+<button id="openBtn" type="button">Hap letren time ❤️</button>
 <div class="note" id="hint">Kam dicka te vogel per ty...</div>
 <div class="message" id="message">
 <h2>Gezuar Vitin e Ri, Aurora! ❤️</h2>
@@ -87,8 +110,8 @@ footer{font:9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#b99791;margin-to
  const target = Date.UTC(2026,11,31,23,0,0); // 00:00, 1 Janar 2027 ne Europe/Tirane
  const $ = id => document.getElementById(id);
  let revealed = false;
- function reveal(){if(revealed)return;revealed=true;$('message').classList.add('show');$('openBtn').textContent='Surpriza jote ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';burstMany();}
- $('openBtn').addEventListener('click',reveal);
+ function reveal(){if(revealed)return;revealed=true;$('envelope').classList.add('open');$('tapHint').textContent='';$('openBtn').textContent='Letra jote u hap ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';setTimeout(()=>{$('message').classList.add('show');$('message').scrollIntoView({behavior:'smooth',block:'nearest'});burstMany();},650)}
+ $('openBtn').addEventListener('click',reveal);$('envelope').addEventListener('click',reveal);$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
  function tick(){
   const diff=Math.max(0,target-Date.now());
   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
