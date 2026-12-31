@@ -127,6 +127,21 @@ footer{margin-top:28px;color:#b997a4;font:8px 'DM Sans',sans-serif;letter-spacin
 12%{opacity:.9}85%{opacity:.75}100%{opacity:0;transform:translate3d(var(--drift),115vh,0) rotate(7deg) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.love-title{animation:none}}
 
+
+/* ROMANTIC LETTER SCREEN POLISH */
+#letterScreen{background:radial-gradient(ellipse at 50% 8%,#71304c 0%,#321426 34%,#100914 72%,#050409 100%);isolation:isolate}
+#letterScreen:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(#ffe8d6 1px,transparent 1px),radial-gradient(#f2c8d6 1px,transparent 1px);background-size:79px 79px,131px 131px;background-position:0 0,38px 55px;animation:starfield 45s linear infinite}
+#letterScreen:after{content:"♡";position:fixed;left:50%;top:7%;transform:translateX(-50%);font:clamp(170px,48vw,330px)/1 "Great Vibes",cursive;color:#f5a9c01a;text-shadow:0 0 70px #ef6a9b22;pointer-events:none}
+.letter-card{z-index:1;overflow:hidden;border:1px solid #f0d19a99;border-radius:32px;padding:clamp(36px,9vw,58px) clamp(24px,7vw,46px);background:linear-gradient(145deg,#fff3 0%,#fff0 25%,#e8a0b20d 100%),linear-gradient(160deg,#281523f2,#160e1df5 70%,#21101cf5);box-shadow:0 35px 100px #000b,0 0 70px #e875a322,inset 0 1px #fff5}
+.letter-card:before{inset:11px;border:1px solid #e8c58a40;border-radius:23px}
+.letter-card:after{content:"";position:absolute;inset:18px;border:1px solid #e8a0b21c;border-radius:17px;pointer-events:none}
+.letter-kicker{position:relative;z-index:1;letter-spacing:.34em;color:#f0c98e;margin-bottom:24px}
+.letter-heart{position:relative;z-index:1;font-size:31px;color:#ffabc8;filter:drop-shadow(0 0 13px #f34d91);margin-bottom:13px}
+.letter-card h2{position:relative;z-index:1;font-size:clamp(45px,11vw,64px);line-height:1.04;color:#ffe4c5;text-shadow:0 0 22px #e8a0b244;margin-bottom:23px}
+.letter-card p{position:relative;z-index:1;font-size:clamp(19px,5.1vw,23px);line-height:1.62;color:#fff0eb;text-wrap:pretty}
+.letter-signature{position:relative;z-index:1;margin-top:30px;font-size:clamp(34px,9vw,43px);color:#ffabc8;text-shadow:0 0 18px #ed4e9144}
+.letter-bottom{position:relative;z-index:1;margin-top:26px;color:#e8c58a;font-size:20px;letter-spacing:.2em}
+@media(max-width:390px){#letterScreen{padding:18px 13px calc(18px + env(safe-area-inset-bottom))}.letter-card{padding:32px 20px}.letter-card p{font-size:18px;line-height:1.55}}
 </style>
 </head>
 <body>
