@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16070d">
+<meta name="description" content="Nje surprize e vogel per Auroren. Gezuar Vitin e Ri!">
+<title>Per Auroren ❤️</title>
+<style>
+:root{color-scheme:dark;--gold:#f3d18a;--cream:#fff2df;--rose:#e8a4ad}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;background:#16070d;color:var(--cream)}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#55202e 0%,#28101b 42%,#10060c 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#ffe8bd 1px,transparent 1px);background-size:39px 39px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:38px 20px calc(38px + env(safe-area-inset-bottom))}
+.card{width:min(100%,560px);text-align:center;padding:clamp(28px,7vw,54px) clamp(20px,6vw,48px);border:1px solid #d6ad6c66;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0008,inset 0 1px #fff2;backdrop-filter:blur(8px)}
+.eyebrow{font:11px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.heart{font-size:28px;color:var(--rose);margin:18px 0 8px;filter:drop-shadow(0 0 15px #f08a9a88)}
+h1{font-size:clamp(42px,12vw,70px);font-weight:400;line-height:1;margin:8px 0 14px;color:var(--cream);text-shadow:0 3px 30px #f3c98a33}
+.subtitle{font-size:17px;line-height:1.7;color:#e8cfc8;margin:0 auto 30px;max-width:390px}
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px 0;color:var(--gold)}
+.divider:before,.divider:after{content:"";height:1px;width:62px;background:linear-gradient(90deg,transparent,#c69a5a)}
+.divider:after{transform:rotate(180deg)}
+.count-label{font:11px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9b7a9;margin-bottom:16px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 auto 28px}
+.unit{padding:15px 4px 12px;border:1px solid #d6ad6c55;border-radius:14px;background:#12070c66}
+.num{display:block;font:clamp(27px,8vw,40px)/1.1 Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit small{display:block;margin-top:8px;font:9px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b7a9}
+button{border:1px solid #f3d18a;background:linear-gradient(135deg,#f3d18a,#c28a4c);color:#28101b;padding:15px 27px;border-radius:999px;font:600 13px system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 28px #d5a45a33;transition:transform .2s,filter .2s}
+button:active{transform:scale(.97)}
+.note{font:12px system-ui,sans-serif;color:#c7a9a4;margin-top:20px}
+.message{display:none;margin-top:28px;padding-top:25px;border-top:1px solid #d6ad6c55;animation:rise .9s ease both}
+.message.show{display:block}
+.message h2{font-size:29px;font-weight:400;color:var(--gold);margin:0 0 16px}
+.message p{font-size:18px;line-height:1.9;color:#fff0e4;margin:0}
+.signature{color:var(--rose);font-size:22px;margin-top:20px}
+footer{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#a98b88;margin-top:32px}
+#fireworks{position:fixed;inset:0;z-index:0;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.timer{gap:5px}.unit{padding:12px 2px}.unit small{font-size:8px}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main><section class="card">
+<div class="eyebrow">Nje moment i vecante</div>
+<div class="heart">♥</div>
+<h1>Aurora</h1>
+<p class="subtitle">Disa fjale jane me te bukura kur vijne ne momentin e duhur...</p>
+<div class="divider">✦</div>
+<div class="count-label" id="countLabel">Deri ne Vitin e Ri</div>
+<div class="timer" aria-label="Numerimi mbrapsht">
+<div class="unit"><span class="num" id="days">00</span><small>Dite</small></div>
+<div class="unit"><span class="num" id="hours">00</span><small>Ore</small></div>
+<div class="unit"><span class="num" id="minutes">00</span><small>Minuta</small></div>
+<div class="unit"><span class="num" id="seconds">00</span><small>Sekonda</small></div>
+</div>
+<button id="openBtn" type="button">Hape surprizen ❤️</button>
+<div class="note" id="hint">Gezuar Vitin e Ri, Aurora!</div>
+<div class="message" id="message">
+<h2>Gezuar 2027, Aurora ime! ✨</h2>
+<p>Uroj qe ky vit i ri te te sjelle shendet, lumturi dhe plot arsye per te buzeqeshur. Faleminderit qe je pjese e jetes sime. Dua qe cdo dite e ketij viti te jete e mbushur me dashuri, momente te bukura dhe endrra qe behen realitet. Ti meriton me te bukuren e kesaj bote.</p>
+<div class="signature">Me gjithe dashurine time ♥</div>
+</div>
+<footer>ME DASHURI, PER TY</footer>
+</section></main>
+<script>
+(() => {
+ const target = Date.UTC(2026,11,31,23,0,0); // 00:00, 1 Janar 2027 ne Europe/Tirane
+ const $ = id => document.getElementById(id);
+ let revealed = false;
+ function reveal(){if(revealed)return;revealed=true;$('message').classList.add('show');$('openBtn').textContent='Surpriza jote ❤️';$('hint').textContent='Nje vit i ri, me shume arsye per te buzeqeshur.';burstMany();}
+ $('openBtn').addEventListener('click',reveal);
+ function tick(){
+  const diff=Math.max(0,target-Date.now());
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  $('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');
+  if(diff===0){$('countLabel').textContent='Gezuar Vitin e Ri!';reveal();}
+ }
+ tick();setInterval(tick,250);
+ const c=$('fireworks'),ctx=c.getContext('2d');let w=0,h=0,parts=[];
+ function resize(){const r=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(r,0,0,r,0,0)}
+ addEventListener('resize',resize);resize();
+ function burst(x,y){for(let i=0;i<65;i++){const a=Math.PI*2*i/65+Math.random()*.08,v=1.2+Math.random()*4.1;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*35,max:90,size:1+Math.random()*2,color:['#f3d18a','#f7a9b8','#fff0d4','#dca35f'][i%4]})}}
+ function burstMany(){burst(w*.2,h*.28);setTimeout(()=>burst(w*.8,h*.25),250);setTimeout(()=>burst(w*.5,h*.16),550)}
+ let last=0;function frame(t){ctx.clearRect(0,0,w,h);if(revealed&&t-last>1450){burst(60+Math.random()*(w-120),70+Math.random()*h*.4);last=t}
+  parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
