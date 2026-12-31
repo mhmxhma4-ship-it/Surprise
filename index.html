@@ -116,6 +116,26 @@ button:focus-visible{outline:2px solid white;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){#intro{transition:none}.magic-particle,.petal{display:none}}
 
 
+
+/* FIVE-SECOND LOVE RAIN — cinematic envelope reveal */
+#loveRain{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 45%,#6a203d 0%,#260d20 52%,#08050d 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+#loveRain.active{opacity:1;visibility:visible}
+#loveRain:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#f3d18a20,transparent,#f08ba522,transparent);filter:blur(35px);animation:auroraTurn 8s linear infinite}
+.rain-center{position:relative;z-index:2;text-align:center;width:min(100%,520px);animation:rainCenterIn .8s cubic-bezier(.16,1,.3,1) both}
+.rain-kicker{font:10px 'DM Sans',sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#f5d89d;margin-bottom:18px}
+.rain-title{font:clamp(54px,13vw,88px)/1.02 'Great Vibes',cursive;color:#fff0df;text-shadow:0 0 12px #f7c9d5,0 0 38px #f08ba5;animation:rainTitlePulse 1.15s ease-in-out infinite}
+.rain-name{display:block;color:#f3d18a;font-size:.9em;margin-top:8px}
+.rain-sub{font:clamp(14px,4vw,18px) 'Cormorant Garamond',serif;color:#f5d9df;letter-spacing:.12em;margin-top:20px}
+.rain-progress{height:2px;width:min(220px,65vw);margin:28px auto 0;background:#ffffff25;overflow:hidden;border-radius:9px}
+.rain-progress:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#e8a4ad,#f3d18a);transform:scaleX(0);transform-origin:left;animation:rainProgress 5s linear forwards}
+.rain-drop{position:absolute;top:-14vh;left:var(--x);z-index:1;white-space:nowrap;color:var(--c);font-family:'Cormorant Garamond',serif;font-size:var(--fs);font-weight:600;letter-spacing:.04em;text-shadow:0 0 12px currentColor,0 0 26px #f6b8c866;pointer-events:none;animation:loveDrop var(--dur) linear forwards;animation-delay:var(--delay)}
+.rain-drop.heart-drop{font-family:system-ui,sans-serif;font-size:var(--fs);filter:drop-shadow(0 0 9px #f5a4bf)}
+@keyframes loveDrop{0%{transform:translate3d(0,-12vh,0) rotate(var(--rot));opacity:0}10%{opacity:1}85%{opacity:.9}100%{transform:translate3d(var(--drift),115vh,0) rotate(calc(var(--rot) + 35deg));opacity:0}}
+@keyframes rainCenterIn{from{opacity:0;transform:translateY(25px) scale(.86);filter:blur(9px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes rainTitlePulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.055);filter:brightness(1.35)}}
+@keyframes rainProgress{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.rain-drop{display:none}.rain-title{animation:none}.rain-progress:after{animation:none;transform:scaleX(1)}}
+
 /* TURQUOISE LOVE FINALE + MIDNIGHT SNOW */
 #loveScene{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,#123b43 0%,#071a22 40%,#03080f 100%);opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
 #loveScene.show{opacity:1;visibility:visible}
@@ -145,6 +165,7 @@ button:focus-visible{outline:2px solid white;outline-offset:5px}
 <body>
 <div id="intro" aria-label="Nje surprize per Auroren"><div class="intro-inner"><div class="intro-kicker">Nje nate, nje deshire, nje surprize</div><div class="intro-title">Per ty, Aurora</div><div class="intro-sub">Disa momente te bukura po vijne...</div><div class="intro-ornament">✧　♥　✧</div><div class="intro-line"></div><button class="intro-skip" id="skipIntro" type="button">VAZHDO</button></div></div>
 <canvas id="fireworks"></canvas>
+<div id="loveRain" aria-hidden="true"><div class="rain-center"><div class="rain-kicker">Nje mesazh vetem per ty</div><div class="rain-title">I LOVE YOU<span class="rain-name">AURORA</span></div><div class="rain-sub">Cdo rrahje zemre ka emrin tend ♥</div><div class="rain-progress"></div></div></div>
 <div id="loveScene" aria-label="I love you Aurora">
  <div class="love-snow" id="loveSnow"></div>
  <div class="love-center">
@@ -194,7 +215,41 @@ button:focus-visible{outline:2px solid white;outline-offset:5px}
  const symbols=['✧','✦','·','♡','✺'];
  function ambient(){if(document.hidden)return;const p=document.createElement('span');p.className=Math.random()<.24?'petal':'magic-particle';p.textContent=p.className==='petal'?'❀':symbols[Math.floor(Math.random()*symbols.length)];p.style.left=(Math.random()*100)+'vw';p.style.setProperty('--dur',(8+Math.random()*9)+'s');p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.fontSize=(10+Math.random()*17)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),18000)}
  setInterval(ambient,420);for(let i=0;i<18;i++)setTimeout(ambient,i*160);
- function reveal(){if(revealed)return;revealed=true;$('envelope').classList.add('open');$('tapHint').textContent='';$('openBtn').textContent='Letra jote u hap ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';setTimeout(()=>{$('message').classList.add('show');$('message').scrollIntoView({behavior:'smooth',block:'nearest'});burstMany();setTimeout(showLoveScene,3600)},650)}
+ let revealStarted=false;
+ function loveRain(){
+  const layer=$('loveRain');if(!layer)return;
+  layer.classList.add('active');
+  const words=['I LOVE YOU','AURORA','I LOVE YOU AURORA','♥','♡','💗','💖','💘','💝','❤️','💕','💞','🥰'];
+  for(let i=0;i<105;i++){
+   const drop=document.createElement('span');
+   const heart=/[♥♡💗💖💘💝❤️💕💞🥰]/u.test(words[i%words.length]);
+   drop.className='rain-drop'+(heart?' heart-drop':'');
+   drop.textContent=words[Math.floor(Math.random()*words.length)];
+   drop.style.setProperty('--x',Math.random()*100+'%');
+   drop.style.setProperty('--c',['#fff0df','#f3d18a','#f6a9bd','#ffffff'][Math.floor(Math.random()*4)]);
+   drop.style.setProperty('--fs',(heart?16+Math.random()*24:14+Math.random()*18)+'px');
+   drop.style.setProperty('--dur',(2.8+Math.random()*2.2)+'s');
+   drop.style.setProperty('--delay',(Math.random()*1.6)+'s');
+   drop.style.setProperty('--drift',((Math.random()-.5)*100)+'px');
+   drop.style.setProperty('--rot',((Math.random()-.5)*35)+'deg');
+   layer.appendChild(drop);
+  }
+  setTimeout(()=>{
+   layer.classList.remove('active');
+   setTimeout(()=>{layer.querySelectorAll('.rain-drop').forEach(n=>n.remove());},550);
+  },5000);
+ }
+ function reveal(){
+  if(revealStarted)return;revealStarted=true;
+  $('openBtn').disabled=true;$('openBtn').textContent='Nje surprize per ty... ♥';
+  $('hint').textContent='Po vjen nje mesazh nga zemra ime...';
+  loveRain();
+  setTimeout(()=>{
+   revealed=true;$('envelope').classList.add('open');$('tapHint').textContent='';
+   $('openBtn').textContent='Letra jote u hap ❤️';$('hint').textContent='Nje vit i ri, me shume kujtime te bukura bashke.';
+   setTimeout(()=>{$('message').classList.add('show');$('message').scrollIntoView({behavior:'smooth',block:'nearest'});burstMany();setTimeout(showLoveScene,3600)},850);
+  },5000);
+ }
  $('openBtn').addEventListener('click',reveal);$('envelope').addEventListener('click',reveal);$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
  function showLoveScene(){
   const scene=$('loveScene');if(!scene||scene.classList.contains('show'))return;scene.classList.add('show');
